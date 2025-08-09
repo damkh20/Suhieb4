@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استمارة الركيزة - مكتب صهيب الجبوري</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+    
+    :root {
+      --primary-color: #4a89dc;
+      --secondary-color: #3bafda;
+      --accent-color: #e6e9ed;
+      --text-color: #434a54;
+      --light-bg: #f5f7fa;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Tajawal', sans-serif;
+      direction: rtl;
+      margin: 0;
+      padding: 10px;
+      background-color: var(--light-bg);
+      color: var(--text-color);
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+    
+    .form-container {
+      max-width: 100%;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      padding: 15px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    
+    .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 5px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    
+    .header-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      align-items: center;
+    }
+    
+    .header-info input {
+      background: rgba(255, 255, 255, 0.3);
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: white;
+      width: 120px;
+    }
+    
+    .header-info input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    .form-fields {
+      padding: 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    
+    .form-group {
+      margin-bottom: 0;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+      color: var(--text-color);
+      font-weight: 500;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background-color: #f8f9fa;
+      transition: all 0.2s;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(74, 137, 220, 0.2);
+    }
+    
+    .voters-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+      font-size: 0.85rem;
+    }
+    
+    .voters-table th {
+      background-color: var(--accent-color);
+      color: var(--text-color);
+      padding: 10px;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    
+    .voters-table td {
+      padding: 8px 5px;
+      text-align: center;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .voters-table tr:nth-child(even) td {
+      background-color: #fafafa;
+    }
+    
+    .voters-table input {
+      width: 95%;
+      padding: 6px 8px;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      text-align: center;
+      background-color: white;
+    }
+    
+    .footer {
+      padding: 12px 15px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      border-top: 1px solid #eee;
+    }
+    
+    .print-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .print-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    /* إخفاء الصفوف الفارغة عند الطباعة */
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+      
+      .form-container {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+      }
+      
+      .print-btn {
+        display: none;
+      }
+      
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+      
+      .voters-table input {
+        border: none;
+        background: transparent;
+      }
+
+      /* إخفاء الصفوف الفارغة */
+      .voters-table tr {
+        display: none;
+      }
+      
+      .voters-table tr.has-data,
+      .voters-table thead tr {
+        display: table-row;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .form-fields {
+        grid-template-columns: 1fr;
+      }
+      
+      .header h1 {
+        font-size: 1.2rem;
+      }
+      
+      .voters-table th, 
+      .voters-table td {
+        padding: 6px 3px;
+        font-size: 0.75rem;
+      }
+      
+      .voters-table input {
+        padding: 4px 6px;
+        font-size: 0.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="header">
+    <div class="logo">نينوى أولاً</div>
+    <h1>استمارة الركيزة - مكتب صهيب الجبوري</h1>
+    <div class="header-info">
+      <span id="current-date"></span>
+      <span>تابع لـ: <input type="text" placeholder="اسم التابع"></span>
+    </div>
+  </div>
+  
+  <div class="form-fields">
+    <div class="form-group">
+      <label>مسؤول القائمة</label>
+      <input type="text" placeholder="اسم المسؤول" id="responsible-name">
+    </div>
+    <div class="form-group">
+      <label>رقم الموبايل</label>
+      <input type="tel" placeholder="05XXXXXXXX" maxlength="11" 
+             oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11)" id="responsible-phone">
+    </div>
+    <div class="form-group">
+      <label>رقم الناخب للركيزة</label>
+      <input type="text" placeholder="12345678" maxlength="8" 
+             oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)" id="voter-number">
+    </div>
+  </div>
+  
+  <table class="voters-table">
+    <thead>
+      <tr>
+        <th width="8%">م</th>
+        <th width="42%">الاسم</th>
+        <th width="25%">رقم البطاقة</th>
+        <th width="25%">رقم الموبايل</th>
+      </tr>
+    </thead>
+    <tbody id="voters-list">
+      <script>
+        for (let i = 1; i <= 20; i++) {
+          document.write(`
+          <tr>
+            <td>${i}</td>
+            <td><input type="text" placeholder="اسم الناخب" class="voter-name"></td>
+            <td><input type="text" maxlength="8" placeholder="12345678" class="voter-id"
+                 oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,8)"></td>
+            <td><input type="tel" maxlength="11" placeholder="05XXXXXXXX" class="voter-phone"
+                 oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,11)"></td>
+          </tr>
+          `);
+        }
+      </script>
+    </tbody>
+  </table>
+  
+  <div class="footer">
+    <span id="print-date"></span>
+  </div>
+  
+  <button class="print-btn" onclick="preparePrint()">طباعة النموذج</button>
+</div>
+
+<script>
+  function updateDateTime() {
+    const now = new Date();
+    const options = { 
+      weekday: 'long', 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    };
+    const formatted = now.toLocaleDateString('ar-EG', options);
+    document.getElementById('current-date').textContent = "التاريخ: " + formatted;
+    document.getElementById('print-date').textContent = "تم الطباعة في: " + formatted;
+  }
+
+  function preparePrint() {
+    // تحديث التاريخ أولاً
+    updateDateTime();
+    
+    // إضافة علامة للصفوف التي تحتوي على بيانات
+    const rows = document.querySelectorAll('#voters-list tr');
+    rows.forEach(row => {
+      const inputs = row.querySelectorAll('input');
+      let hasData = false;
+      
+      inputs.forEach(input => {
+        if (input.value.trim() !== '') {
+          hasData = true;
+        }
+      });
+      
+      if (hasData) {
+        row.classList.add('has-data');
+      } else {
+        row.classList.remove('has-data');
+      }
+    });
+    
+    // بدء عملية الطباعة
+    setTimeout(() => {
+      window.print();
+    }, 100);
+  }
+
+  // تحديث التاريخ عند التحميل
+  updateDateTime();
+  
+  // جعل حقول الإدخال أكثر سهولة في الاستخدام على الهواتف
+  document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('focus', function() {
+      this.scrollIntoView({behavior: 'smooth', block: 'center'});
+    });
+  });
+
+  // حفظ البيانات تلقائياً عند الخروج من الحقل
+  document.querySelectorAll('.voters-table input').forEach(input => {
+    input.addEventListener('blur', function() {
+      localStorage.setItem(this.className + '-' + this.closest('tr').firstElementChild.textContent, this.value);
+    });
+    
+    // استعادة البيانات المحفوظة
+    const rowNum = input.closest('tr').firstElementChild.textContent;
+    const savedValue = localStorage.getItem(input.className + '-' + rowNum);
+    if (savedValue) {
+      input.value = savedValue;
+    }
+  });
+
+  // استعادة بيانات رأس النموذج
+  document.getElementById('responsible-name').value = localStorage.getItem('responsible-name') || '';
+  document.getElementById('responsible-phone').value = localStorage.getItem('responsible-phone') || '';
+  document.getElementById('voter-number').value = localStorage.getItem('voter-number') || '';
+
+  // حفظ بيانات رأس النموذج
+  document.getElementById('responsible-name').addEventListener('blur', function() {
+    localStorage.setItem('responsible-name', this.value);
+  });
+  document.getElementById('responsible-phone').addEventListener('blur', function() {
+    localStorage.setItem('responsible-phone', this.value);
+  });
+  document.getElementById('voter-number').addEventListener('blur', function() {
+    localStorage.setItem('voter-number', this.value);
+  });
+</script>
+
+</body>
+</html>
